@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<!--
+  The Prime Directive Oracle — Reptend Clockwork v2.1
+  MIT License · Public & Free · Without Empathy: You Have Nothing
+  Zero-dependency, single-file offline HTML5/CSS/JS application.
+  Creator: Sydardta.
+MIT License
+
+Copyright (c) 2026 Sydardta
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<html lang="en">
+<head>
+  <!--
+MIT License
+
+Copyright (c) 2026 Sydardta
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+  <meta charset="UTF-8" />
+  <meta name="author" content="Sydardta" />
+  <meta name="license" content="MIT" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Prime Directive Oracle — Reptend Clockwork v2.1</title>
+  <style>
+    :root {
+      --bg-obsidian: #070912;
+      --bg-indigo: #0d1226;
+      --panel-bg: rgba(13, 18, 38, 0.78);
+      --panel-border: rgba(56, 242, 255, 0.22);
+      --cyan: #38f2ff;
+      --violet: #a78bfa;
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --text-main: #e8eefc;
+      --text-muted: #93a1c2;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-glow: 0 0 24px rgba(56, 242, 255, 0.14);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 10%, #141938 0%, var(--bg-obsidian) 55%, #04050a 100%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Animated cosmic starfield & toroidal decimal grid canvas */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    header.oracle-header {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-glow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 3.2vw, 1.95rem);
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-block p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Controls & Buttons */
+    .control-bar {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(7, 9, 18, 0.8);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(56, 242, 255, 0.22);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(56, 242, 255, 0.22), rgba(167, 139, 250, 0.28));
+      border-color: var(--cyan);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(56, 242, 255, 0.25);
+    }
+
+    .roll-btn {
+      background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 12px 26px;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 0 22px rgba(56, 242, 255, 0.35);
+    }
+
+    .roll-btn:hover {
+      box-shadow: 0 0 28px rgba(167, 139, 250, 0.55);
+    }
+
+    .ghost-btn {
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(13, 18, 38, 0.7);
+      border: 1px solid rgba(147, 161, 194, 0.28);
+    }
+
+    .danger-btn:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      box-shadow: 0 0 12px rgba(251, 113, 133, 0.25);
+    }
+
+    /* Dice Stage */
+    .dice-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .die-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .die-card.convergence-glow {
+      border-color: var(--gold);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.42);
+    }
+
+    .die-poly {
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(145deg, rgba(56, 242, 255, 0.18), rgba(167, 139, 250, 0.25));
+      border: 2px solid var(--cyan);
+      box-shadow: inset 0 0 16px rgba(56, 242, 255, 0.22), 0 0 18px rgba(56, 242, 255, 0.18);
+    }
+
+    .die-poly.d8 {
+      transform: rotate(45deg);
+      border-radius: 14px;
+      border-color: var(--violet);
+    }
+
+    .die-poly.d8 span {
+      transform: rotate(-45deg);
+      display: inline-block;
+    }
+
+    .die-poly.rolling {
+      animation: pulseRoll 0.42s ease;
+    }
+
+    @keyframes pulseRoll {
+      0% { transform: scale(0.88) rotate(-8deg); opacity: 0.7; }
+      50% { transform: scale(1.1) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .die-meta h3 {
+      margin: 0;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .die-meta .die-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .die-meta .die-sub {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+
+    /* Special Alerts (Convergence / Genesis Reroll) */
+    .banner {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      border: 1px solid var(--gold);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(167, 139, 250, 0.16));
+      color: #fff;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.2);
+    }
+
+    .banner.visible {
+      display: block;
+    }
+
+    .banner.reroll {
+      border-color: var(--rose);
+      background: linear-gradient(90deg, rgba(251, 113, 133, 0.16), rgba(167, 139, 250, 0.12));
+      box-shadow: 0 0 18px rgba(251, 113, 133, 0.18);
+    }
+
+    /* Prime Reading Panels */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .prime-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prime-card.convergence-card {
+      border-color: var(--gold);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.22);
+    }
+
+    .prime-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 242, 255, 0.14);
+      border: 1px solid rgba(56, 242, 255, 0.35);
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+    }
+
+    .badge.gold {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+    }
+
+    .badge.rose {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.4);
+      color: var(--rose);
+    }
+
+    .prime-name {
+      margin: 6px 0 2px;
+      font-size: 1.4rem;
+      color: #fff;
+    }
+
+    .cycle-tag {
+      font-size: 0.82rem;
+      color: var(--violet);
+    }
+
+    /* Four Dynamic Columns inside each card */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .col-box {
+      background: rgba(7, 9, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .col-box h4 {
+      margin: 0 0 4px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+    }
+
+    .col-box.virtue h4 { color: var(--cyan); }
+    .col-box.koan h4 { color: var(--violet); }
+    .col-box.story h4 { color: var(--rose); }
+    .col-box.dev h4 { color: var(--gold); }
+
+    .col-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    /* Reptend & Midy verification block */
+    .math-box {
+      background: rgba(4, 6, 14, 0.85);
+      border: 1px dashed rgba(56, 242, 255, 0.3);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      overflow-wrap: anywhere;
+    }
+
+    .math-row {
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .math-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .math-row strong {
+      color: var(--cyan);
+    }
+
+    .math-row.midy strong {
+      color: var(--gold);
+    }
+
+    .midy-pass {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    /* Resident Circle Chime-In */
+    .resident-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .resident-panel .res-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--violet);
+      font-weight: 700;
+    }
+
+    .resident-panel .res-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .resident-panel .res-quote {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-style: italic;
+    }
+
+    /* Log Panel */
+    .log-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .log-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .log-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+    }
+
+    .log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .log-entry {
+      background: rgba(7, 9, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .log-entry .log-meta {
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* Footer */
+    footer.oracle-footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 10px 8px 0;
+    }
+
+    /* Utility toast message box (never uses alert()) */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: rgba(13, 18, 38, 0.95);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      box-shadow: 0 0 20px rgba(56, 242, 255, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 600px) {
+      .app-shell { padding: 12px 10px 30px; }
+      header.oracle-header, .control-bar, .prime-card { padding: 14px; }
+      .roll-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="oracle-header">
+      <div class="brand-block">
+        <h1>The Prime Directive Oracle — Reptend Clockwork v2.1</h1>
+        <p>First 20 Base-10 Full-Reptend Primes · Exact Long-Division Engine · Midy's Theorem Verifier</p>
+      </div>
+      <div class="header-actions">
+        <button id="audio-toggle" class="ghost-btn" type="button" aria-pressed="true">Audio: On</button>
+        <button id="download-html-btn" class="ghost-btn" type="button">Download Standalone HTML</button>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="control-bar" aria-label="Oracle Controls">
+      <div class="mode-switch" role="group" aria-label="Dice Mode">
+        <button id="mode-d20" aria-pressed="true" class="mode-btn active" type="button">2 × D20 (Full Deck)</button>
+        <button id="mode-d8" aria-pressed="false" class="mode-btn" type="button">2 × D8 (Genesis 1–7)</button>
+      </div>
+      <button id="roll-btn" class="roll-btn" type="button">Cast the Oracle</button>
+    </section>
+
+    <!-- Banners -->
+    <div id="convergence-banner" class="banner" role="status"></div>
+    <div id="reroll-banner" class="banner reroll" role="status"></div>
+
+    <!-- Dice Stage -->
+    <section class="dice-stage" aria-label="Rolled Dice">
+      <div id="die-card-a" class="die-card">
+        <div id="die-face-a" class="die-poly"><span>—</span></div>
+        <div class="die-meta">
+          <h3>Awakening · Die A</h3>
+          <div id="die-title-a" class="die-title">Awaiting Roll</div>
+          <div id="die-sub-a" class="die-sub">Prime —</div>
+        </div>
+      </div>
+      <div id="die-card-b" class="die-card">
+        <div id="die-face-b" class="die-poly"><span>—</span></div>
+        <div class="die-meta">
+          <h3>Becoming · Die B</h3>
+          <div id="die-title-b" class="die-title">Awaiting Roll</div>
+          <div id="die-sub-b" class="die-sub">Prime —</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drawn Cards & Four Dynamic Columns -->
+    <section id="cards-grid" class="cards-grid" aria-label="Oracle Cards"></section>
+
+    <!-- Resident Circle Chime-In -->
+    <section id="resident-panel" class="resident-panel" aria-label="Resident Circle Chime-In">
+      <div class="res-label">Resident Circle Chime-In · 80 Prime Residents</div>
+      <div id="res-name" class="res-name">Cast the Oracle to invite a NEOWASSO resident.</div>
+      <p id="res-quote" class="res-quote">Across the four vertical strata—Underground, Old Owasso, Elevated City, and Sky City—every full-reptend cycle keeps someone listening.</p>
+    </section>
+
+    <!-- Reading Log -->
+    <section class="log-panel" aria-label="Reading Log">
+      <div class="log-head">
+        <h2>Reading Log (<span id="log-count">0</span>)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="export-log-btn" class="ghost-btn" type="button">Export Log (JSON)</button>
+          <button id="clear-log-btn" class="ghost-btn danger-btn" type="button">Clear Log</button>
+        </div>
+      </div>
+      <div id="log-list" class="log-list">
+        <div class="log-entry">
+          <span>No readings recorded yet. Cast the Oracle to begin the cycle.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="oracle-footer">
+      © 2026 Sydardta · MIT License · Public &amp; Free · Without Empathy: You Have Nothing · NEOWASSO &amp; The Prime Directive.
+    </footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+       * 1. DATASET: The First 20 Base-10 Full-Reptend Primes
+       *    + hidden Transcendence (257), outside the D20 deck
+       * ------------------------------------------------------------------ */
+      const PRIMES_DECK = [
+        {
+          id: 1, p: 7, name: "Empathy", cycle: "Cycle 1 · The Awakening", shadow: "Apathy (Null)",
+          koan: "Before the equation balances, feel the weight of the zero beside you.",
+          story: "At Rainline Station, Nora Vespera pauses the midnight arrival chime so a weary commuter can hear their own heartbeat over the rails.",
+          dev: "Add a graceful zero-state fallback and human-readable empathy message to one error handler in your R.E.P.I.S. module."
+        },
+        {
+          id: 2, p: 17, name: "Equality", cycle: "Cycle 1 · The Awakening", shadow: "Supremacy (Regalia)",
+          koan: "Every digit in 1/17 returns home through the same sixteen gates.",
+          story: "Novi Novae recalibrates the lantern brightness across all 28 districts so Old Owasso and Sky City share the exact same dawn.",
+          dev: "Audit a layout or API payload so mobile and desktop consumers receive equal structural clarity without hidden tiers."
+        },
+        {
+          id: 3, p: 19, name: "Compassion", cycle: "Cycle 1 · The Awakening", shadow: "Cruelty (Thorn)",
+          koan: "To hold a sharp remainder without wounding the hand that divides it.",
+          story: "Inside The Prime Bean Café, Mai Ling pours two cups of roasted chicory—one for the traveler, one for the silence they brought.",
+          dev: "Refactor a brittle conditional into a tolerant parser that guides users gently rather than rejecting imperfect input."
+        },
+        {
+          id: 4, p: 23, name: "Gratitude", cycle: "Cycle 1 · The Awakening", shadow: "Entitlement (Avaris)",
+          koan: "Twenty-two steps in the circle, and each step remembers the first.",
+          story: "Below the Underground cisterns, a brass plaque lists the unnamed masons who laid the first toroidal conduits under NEOWASSO.",
+          dev: "Document one dependency, helper, or inspiration clearly in your README or header comment as an explicit act of lineage."
+        },
+        {
+          id: 5, p: 29, name: "Wu Wei", cycle: "Cycle 1 · The Awakening", shadow: "Domination (Axis)",
+          koan: "The decimal turns without pushing; force the remainder and you break the song.",
+          story: "At the Reptend Observatory, the brass astrolabe stops resisting the wind and locks cleanly onto the northern harmonic.",
+          dev: "Remove one unnecessary abstraction layer or polling loop—let event-driven state settle on its own."
+        },
+        {
+          id: 6, p: 47, name: "Satori", cycle: "Cycle 1 · The Awakening", shadow: "Ignorance (Veil)",
+          koan: "When the first half meets the second, every column collapses to nine.",
+          story: "Nora Vespera blinks at the neon rain reflected on Rainline glass and realizes the timetable and the poem are the same matrix.",
+          dev: "Write a 1-screen mathematical proof or unit assertion verifying an invariant you previously only assumed."
+        },
+        {
+          id: 7, p: 59, name: "Love", cycle: "Cycle 1 · The Awakening", shadow: "Hatred (Riven)",
+          koan: "Fifty-eight reflections of one light, never repeating too soon to care.",
+          story: "Mai Ling pins a new handwritten postcard to the cedar wall at The Prime Bean Café: 'Stay until the cycle closes.'",
+          dev: "Ship a small, unrequested polish detail—an accessible label, crisp spacing, or calm transition—for the next reader."
+        },
+        {
+          id: 8, p: 61, name: "Harmony", cycle: "Cycle 1 · The Awakening", shadow: null,
+          koan: "Two frequencies need not match to stay in tune across sixty intervals.",
+          story: "On the Elevated City tramway, street musicians tune their strings to the humming 61-beat pulse of the rail transformers.",
+          dev: "Align color contrast, spacing tokens, and timing curves into a single cohesive CSS custom-property system."
+        },
+        {
+          id: 9, p: 97, name: "Infinity", cycle: "Cycle 1 · The Awakening", shadow: null,
+          koan: "A finite seed can carry an endless horizon if you let it keep dividing.",
+          story: "Novi Novae projects the 96-digit loop of 1/97 onto the dome of the Reptend Observatory like a ribbon of quiet galaxies.",
+          dev: "Replace a hardcoded loop ceiling with a clean generator or bounded streaming renderer."
+        },
+        {
+          id: 10, p: 109, name: "Unity", cycle: "Cycle 1 · The Awakening", shadow: null,
+          koan: "One hundred eight beads return to the clasp as a single breath.",
+          story: "All four strata dim their billboards for ninety seconds while Sky City and the Underground share the same radio frequency.",
+          dev: "Consolidate duplicate utility functions into one pure, testable helper shared across your modules."
+        },
+        {
+          id: 11, p: 113, name: "Awareness", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "Notice the digit before the hand writes it down.",
+          story: "Rainline Station's east bench has a slight tilt; only those who stop rushing notice it faces the first light over Old Owasso.",
+          dev: "Add lightweight observability (console group or local diagnostic log) so state changes stay transparent."
+        },
+        {
+          id: 12, p: 131, name: "Curiosity", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "Every unasked question leaves a silent zero waiting at the decimal point.",
+          story: "A young archivist at the Reptend Observatory discovers an unindexed notebook tucked behind the p=131 star chart.",
+          dev: "Test an edge case you have never tried before—empty storage, offline mode, or ultra-narrow viewport."
+        },
+        {
+          id: 13, p: 149, name: "Discovery", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "Map the coastline of the remainder; the island appears when you turn around.",
+          story: "Novi Novae follows a stray reflection down an Underground service tunnel and finds a mosaic of full-reptend spirals.",
+          dev: "Prototype one experimental visualization using plain Canvas 2D without importing any external library."
+        },
+        {
+          id: 14, p: 167, name: "Creativity", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "Constraints are the frame that lets the 166-step dance stay aloft.",
+          story: "Mai Ling invents a midnight menu at The Prime Bean Café where each pour-over timer corresponds to a prime modulus.",
+          dev: "Build a working feature inside a strict budget: one file, zero dependencies, under 100 lines of logic."
+        },
+        {
+          id: 15, p: 179, name: "Wisdom", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "To know when to add a rule—and when to let Midy's theorem carry it.",
+          story: "Nora Vespera declines to answer a hurried inquiry until both speakers have read the full transcript once in silence.",
+          dev: "Write down one architectural trade-off you chose deliberately so future contributors understand why."
+        },
+        {
+          id: 16, p: 181, name: "Responsibility", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "A long cycle amplifies every small rounding error you ignore.",
+          story: "In Elevated City, the civic engineers sign their names beside the load-bearing equations of the pedestrian skybridges.",
+          dev: "Ensure user data exported from your app includes timestamps, version tags, and clean schema validation."
+        },
+        {
+          id: 17, p: 193, name: "Stewardship", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "Tend the archive so someone a century from now can still open it offline.",
+          story: "Volunteers seal copper-etched copies of NEOWASSO's public blueprints beneath the Observatory courtyard.",
+          dev: "Verify your project runs completely offline in a single file with zero broken CDN links or external assets."
+        },
+        {
+          id: 18, p: 223, name: "Transformation", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "Divide deeply enough and the familiar fraction becomes a spiral staircase.",
+          story: "A defunct signal tower in Old Owasso is reborn as a solar-powered community library tuned to ambient weather chimes.",
+          dev: "Convert a static configuration table into a live, computed representation derived from first principles."
+        },
+        {
+          id: 19, p: 229, name: "Co-Creation", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "Two voices sharing one prime beat hear a third harmonic neither owns alone.",
+          story: "At Rainline Station, commuters leave margin notes in a communal ledger that later becomes the city's next mural.",
+          dev: "Add an open JSON export/import path so others can remix and return their own decks or readings."
+        },
+        {
+          id: 20, p: 233, name: "Renewal", cycle: "Cycle 2 · The Becoming", shadow: null,
+          koan: "At step 232, the remainder becomes 1 again—nothing is lost, everything begins anew.",
+          story: "Dawn sweeps from Sky City down through the Underground, resetting every brass clock on the avenue to a fresh prime cycle.",
+          dev: "Archive old logs cleanly and celebrate a fresh release tag with a concise changelog."
+        }
+      ];
+
+      const TRANSCENDENCE_CARD = {
+        id: 21, p: 257, name: "Transcendence", cycle: "Hidden Arcana · Three Consecutive Doubles", shadow: null,
+        koan: "When Die A mirrors Die B, the observer and the observed step onto the same prime axis.",
+        story: "Every screen in NEOWASSO—from The Prime Bean Café to the Reptend Observatory—flashes warm gold for a single heartbeat as the two cycles braid into one.",
+        dev: "Pause active divergence: merge your two strongest parallel ideas into one minimal, harmonious artifact."
+      };
+
+      const STRATA = ["Underground", "Old Owasso", "Elevated City", "Sky City"];
+      const RESIDENT_VOICES = [
+        "watches the rainline pulses synchronize across the copper rails.",
+        "reminds the circle to check whether every half still sums to nine.",
+        "pours a quiet cup and says the longest cycles are worth the patience.",
+        "traces the golden spiral on fogged observatory glass.",
+        "keeps an offline notebook so the story survives any blackout.",
+        "hears two primes locking into a gentle fourth across the avenue."
+      ];
+
+      const STORAGE_KEY = "prime_directive_oracle_v2_1_log";
+      let currentMode = "d20";
+      let audioEnabled = true;
+      let audioCtx = null;
+      let tick = 0;
+      let consecutiveDoubles = 0;
+      let sessionLog = [];
+      const cleanHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+      /* ------------------------------------------------------------------
+       * 2. EXACT INTEGER LONG DIVISION & MIDY'S THEOREM VERIFICATION
+       * ------------------------------------------------------------------ */
+      function computeReptend(p) {
+        let rem = 1;
+        let digits = "";
+        const visited = new Set();
+        while (rem !== 0 && !visited.has(rem)) {
+          visited.add(rem);
+          const numerator = 10 * rem;
+          digits += String(Math.floor(numerator / p));
+          rem = numerator % p;
+        }
+        return digits;
+      }
+
+      function computeMidy(reptend) {
+        const len = reptend.length;
+        if (len % 2 !== 0) {
+          return { valid: false, halfA: "", halfB: "", sum: "" };
+        }
+        const half = len / 2;
+        const halfA = reptend.slice(0, half);
+        const halfB = reptend.slice(half);
+        let sum = "";
+        let carry = 0;
+        for (let i = half - 1; i >= 0; i--) {
+          const s = Number(halfA[i]) + Number(halfB[i]) + carry;
+          sum = String(s % 10) + sum;
+          carry = Math.floor(s / 10);
+        }
+        if (carry > 0) sum = String(carry) + sum;
+        const allNines = /^9+$/.test(sum) && sum.length === half;
+        return { valid: allNines, halfA, halfB, sum };
+      }
+
+      /* ------------------------------------------------------------------
+       * 3. WEB AUDIO API HARMONIC CHIME (ZERO EXTERNAL FILES)
+       * ------------------------------------------------------------------ */
+      function playPrimeChime(p, isConvergence) {
+        if (!audioEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const baseFreq = 220 * (1 + (p % 12) / 12);
+
+          const playTone = (freq, startOffset, duration, gainPeak) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + startOffset);
+            gain.gain.setValueAtTime(0.0001, now + startOffset);
+            gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + startOffset);
+            osc.stop(now + startOffset + duration + 0.05);
+          };
+
+          playTone(baseFreq, 0, 0.9, 0.11);
+          playTone(baseFreq * 1.5, 0.08, 1.0, 0.06);
+          if (isConvergence) {
+            playTone(baseFreq * 2, 0.16, 1.35, 0.09);
+          }
+        } catch (err) {
+          // Audio gracefully ignored if blocked by browser policy
+        }
+      }
+
+      /* ------------------------------------------------------------------
+       * 4. UI HELPERS & PERSISTENCE
+       * ------------------------------------------------------------------ */
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const toast = el("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function loadLog() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : sessionLog;
+          return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.mode === "string") : sessionLog;
+        } catch {
+          return sessionLog;
+        }
+      }
+
+      function saveLog(entries) {
+        sessionLog = entries.slice(0, 100);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries.slice(0, 100)));
+        } catch {
+          // Ignore quota errors
+        }
+      }
+
+      function renderLog() {
+        const entries = loadLog();
+        el("log-count").textContent = String(entries.length);
+        const list = el("log-list");
+        list.innerHTML = "";
+        if (entries.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "log-entry";
+          empty.textContent = "No readings recorded yet. Cast the Oracle to begin the cycle.";
+          list.appendChild(empty);
+          return;
+        }
+        entries.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "log-entry";
+          const main = document.createElement("span");
+          main.textContent = `${item.mode.toUpperCase()} · [${item.dieA}, ${item.dieB}] → p=${item.pA} (${item.nameA}) & p=${item.pB} (${item.nameB})${item.convergence ? " · ★ CONVERGENCE" : ""}`;
+          const meta = document.createElement("span");
+          meta.className = "log-meta";
+          meta.textContent = item.time;
+          row.appendChild(main);
+          row.appendChild(meta);
+          list.appendChild(row);
+        });
+      }
+
+      function renderCard(card, label, isConvergence) {
+        const reptend = computeReptend(card.p);
+        const midy = computeMidy(reptend);
+        const wrap = document.createElement("article");
+        wrap.className = "prime-card" + (isConvergence ? " convergence-card" : "");
+
+        const shadowBadge = card.shadow
+          ? `<span class="badge rose">Shadow: ${card.shadow}</span>`
+          : "";
+        const specialBadge = isConvergence
+          ? `<span class="badge gold">${label}</span>`
+          : `<span class="badge">${label}</span>`;
+
+        wrap.innerHTML = `
+          <div class="prime-card-head">
+            <div>
+              ${specialBadge} ${shadowBadge}
+              <h3 class="prime-name">p = ${card.p} · ${card.name}</h3>
+              <div class="cycle-tag">${card.cycle} · Period = ${reptend.length} digits · ${reptend.length === card.p - 1 ? "Full reptend" : "Not full reptend"}</div>
+            </div>
+            <span class="badge gold">#${card.id}</span>
+          </div>
+
+          <div class="columns-grid">
+            <div class="col-box virtue">
+              <h4>Virtue</h4>
+              <p>${card.name}${card.shadow ? ` — balanced against its shadow counterpart <strong>${card.shadow}</strong>.` : " — guiding harmonic of the full-reptend deck."}</p>
+            </div>
+            <div class="col-box koan">
+              <h4>Koan</h4>
+              <p>${card.koan}</p>
+            </div>
+            <div class="col-box story">
+              <h4>Story · NEOWASSO</h4>
+              <p>${card.story}</p>
+            </div>
+            <div class="col-box dev">
+              <h4>Development · R.E.P.I.S.</h4>
+              <p>${card.dev}</p>
+            </div>
+          </div>
+
+          <div class="math-box">
+            <div class="math-row"><strong>1/${card.p} reptend (${reptend.length} digits):</strong> ${reptend}</div>
+            <div class="math-row midy"><strong>Midy's Split (${midy.halfA.length} + ${midy.halfB.length}):</strong> ${midy.halfA} + ${midy.halfB}</div>
+            <div class="math-row midy"><strong>Sum Verification:</strong> ${midy.sum} · ${midy.valid ? '<span class="midy-pass">PASS (all 9s)</span>' : '<span>N/A</span>'}</div>
+          </div>
+        `;
+        return wrap;
+      }
+
+      /* ------------------------------------------------------------------
+       * 5. DICE ROLL ENGINE (2xD20 & 2xD8 GENESIS WITH REROLL-ON-8)
+       * ------------------------------------------------------------------ */
+      function rollD8Genesis(dieLabel, rerollNotes) {
+        let face = Math.floor(Math.random() * 8) + 1;
+        let count = 0;
+        while (face === 8) {
+          count++;
+          face = Math.floor(Math.random() * 8) + 1;
+        }
+        if (count > 0) {
+          rerollNotes.push(`${dieLabel} rolled 8 (Genesis trigger ×${count}) → cascaded to ${face}`);
+        }
+        return face;
+      }
+
+      function animateDie(faceEl, val, isD8) {
+        faceEl.className = "die-poly" + (isD8 ? " d8" : "");
+        faceEl.innerHTML = `<span>${val}</span>`;
+        void faceEl.offsetWidth; // trigger reflow for animation
+        faceEl.classList.add("rolling");
+      }
+
+      function castOracle() {
+        tick++;
+        const isD8 = currentMode === "d8";
+        const rerollNotes = [];
+        const dieA = isD8 ? rollD8Genesis("Die A", rerollNotes) : Math.floor(Math.random() * 20) + 1;
+        const dieB = isD8 ? rollD8Genesis("Die B", rerollNotes) : Math.floor(Math.random() * 20) + 1;
+
+        const cardA = PRIMES_DECK[dieA - 1];
+        const cardB = PRIMES_DECK[dieB - 1];
+        const isConvergence = !isD8 && dieA === dieB;
+        consecutiveDoubles = isConvergence ? consecutiveDoubles + 1 : 0;
+        const bonusRolls = isConvergence ? [Math.floor(Math.random() * 20) + 1] : [];
+        const uap = consecutiveDoubles >= 2;
+        if (uap) bonusRolls.push(Math.floor(Math.random() * 20) + 1, Math.floor(Math.random() * 20) + 1);
+        const transcendence = consecutiveDoubles >= 3;
+        const streak = consecutiveDoubles;
+
+        animateDie(el("die-face-a"), dieA, isD8);
+        animateDie(el("die-face-b"), dieB, isD8);
+
+        el("die-title-a").textContent = cardA.name;
+        el("die-sub-a").textContent = `p = ${cardA.p} · Card #${cardA.id}`;
+        el("die-title-b").textContent = cardB.name;
+        el("die-sub-b").textContent = `p = ${cardB.p} · Card #${cardB.id}`;
+
+        el("die-card-a").classList.toggle("convergence-glow", isConvergence);
+        el("die-card-b").classList.toggle("convergence-glow", isConvergence);
+
+        // Banners
+        const convBanner = el("convergence-banner");
+        if (isConvergence) {
+          convBanner.textContent = `★ DOUBLES RESONANCE [${dieA} & ${dieB}]: Golden bonus D20 → ${bonusRolls[0]}.` + (uap ? ` · UAP encounter: two extra D20 rolls → ${bonusRolls.slice(1).join(", ")}.` : "") + (transcendence ? " · 257 Transcendence: the cycle resets; all saved readings remain." : "");
+          convBanner.classList.add("visible");
+        } else {
+          convBanner.classList.remove("visible");
+        }
+
+        const rerollBanner = el("reroll-banner");
+        if (rerollNotes.length > 0) {
+          rerollBanner.textContent = `Genesis Reroll Log: ${rerollNotes.join(" | ")}`;
+          rerollBanner.classList.add("visible");
+        } else {
+          rerollBanner.classList.remove("visible");
+        }
+
+        // Render Cards
+        const grid = el("cards-grid");
+        grid.innerHTML = "";
+        grid.appendChild(renderCard(cardA, `Die A (${dieA})`, false));
+        grid.appendChild(renderCard(cardB, `Die B (${dieB})`, false));
+        if (isConvergence) {
+          bonusRolls.forEach((roll, index) => grid.appendChild(renderCard(PRIMES_DECK[roll - 1], index === 0 ? "Golden Bonus" : `UAP Bonus ${index}`, true)));
+          if (transcendence) {
+            grid.appendChild(renderCard(TRANSCENDENCE_CARD, "Transcendence", true));
+            consecutiveDoubles = 0;
+          }
+        }
+
+        // Resident Circle Chime-In: (dieA * dieB + tick) % 80 + 1
+        const resIndex = (dieA * dieB + tick) % 80 + 1;
+        const stratum = STRATA[(resIndex - 1) % STRATA.length];
+        const district = ((resIndex * 3) % 28) + 1;
+        const voice = RESIDENT_VOICES[(resIndex + cardA.p) % RESIDENT_VOICES.length];
+        el("res-name").textContent = `Prime Resident #${resIndex} · District ${district} · ${stratum}`;
+        el("res-quote").textContent = `"From District ${district} (${stratum}), Resident #${resIndex} ${voice}"`;
+
+        // Play Audio Chime
+        playPrimeChime(cardA.p, isConvergence);
+
+        // Save Log Entry
+        const entries = loadLog();
+        entries.unshift({
+          mode: isD8 ? "2xD8" : "2xD20",
+          dieA,
+          dieB,
+          pA: cardA.p,
+          nameA: cardA.name,
+          pB: cardB.p,
+          nameB: cardB.name,
+          convergence: isConvergence,
+          streak, bonusRolls, uap, transcendence,
+          resident: resIndex,
+          time: new Date().toLocaleString()
+        });
+        saveLog(entries);
+        renderLog();
+      }
+
+      /* ------------------------------------------------------------------
+       * 6. MODE SWITCHING, EXPORT, CLEAR & STANDALONE DOWNLOAD
+       * ------------------------------------------------------------------ */
+      el("mode-d20").addEventListener("click", () => {
+        currentMode = "d20";
+        el("mode-d20").classList.add("active");
+        el("mode-d8").classList.remove("active");
+        el("mode-d20").setAttribute("aria-pressed", "true");
+        el("mode-d8").setAttribute("aria-pressed", "false");
+        showToast("Switched to 2 × D20 (Full 20-Card Deck)");
+      });
+
+      el("mode-d8").addEventListener("click", () => {
+        currentMode = "d8";
+        el("mode-d8").classList.add("active");
+        el("mode-d20").classList.remove("active");
+        el("mode-d20").setAttribute("aria-pressed", "false");
+        el("mode-d8").setAttribute("aria-pressed", "true");
+        showToast("Switched to 2 × D8 Genesis Mode (8 rerolls automatically)");
+      });
+
+      el("roll-btn").addEventListener("click", castOracle);
+
+      el("audio-toggle").addEventListener("click", () => {
+        audioEnabled = !audioEnabled;
+        el("audio-toggle").textContent = audioEnabled ? "Audio: On" : "Audio: Muted";
+        el("audio-toggle").setAttribute("aria-pressed", String(audioEnabled));
+        showToast(audioEnabled ? "Harmonic chime enabled" : "Harmonic chime muted");
+      });
+
+      el("export-log-btn").addEventListener("click", () => {
+        const data = JSON.stringify(loadLog(), null, 2);
+        const blob = new Blob([data], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "prime-directive-oracle-log.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Exported reading log as JSON");
+      });
+
+      el("clear-log-btn").addEventListener("click", () => {
+        sessionLog = [];
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        renderLog();
+        showToast("Reading log cleared");
+      });
+
+      el("download-html-btn").addEventListener("click", () => {
+        const html = cleanHtml;
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "prime-directive-oracle-v2.1.html";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Downloaded standalone HTML copy");
+      });
+
+      /* ------------------------------------------------------------------
+       * 7. ANIMATED COSMIC STARFIELD & TOROIDAL DECIMAL GRID CANVAS
+       * ------------------------------------------------------------------ */
+      const canvas = el("cosmos-canvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+      let w = 0, h = 0, angle = 0;
+
+      function resizeCanvas() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars = Array.from({ length: Math.min(90, Math.floor((w * h) / 14000)) }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * 0.65 + 0.2,
+          s: Math.random() * 0.008 + 0.002
+        }));
+      }
+
+      function drawCosmos() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle toroidal decimal grid
+        angle += 0.0025;
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        const rings = 5;
+        const maxR = Math.min(w, h) * 0.48;
+        for (let i = 1; i <= rings; i++) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, (maxR * i) / rings, (maxR * i * 0.36) / rings, angle * (i % 2 === 0 ? 1 : -1), 0, Math.PI * 2);
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(56, 242, 255, 0.055)" : "rgba(167, 139, 250, 0.05)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Twinkling starfield
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          st.a += Math.sin(angle * 8 + i) * st.s;
+          const alpha = Math.max(0.12, Math.min(0.85, st.a));
+          ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(drawCosmos);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("load", () => {
+        resizeCanvas();
+        drawCosmos();
+        renderLog();
+        castOracle(); // Open with an immediate live reading
+      });
+    })();
+  </script>
+</body>
+</html>
