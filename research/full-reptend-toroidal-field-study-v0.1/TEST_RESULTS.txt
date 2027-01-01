@@ -1,0 +1,21 @@
+p=  7 L=  6 PASS max coordinate residual=4.965e-16
+p= 17 L= 16 PASS max coordinate residual=1.116e-15
+p= 19 L= 18 PASS max coordinate residual=9.930e-16
+p= 23 L= 22 PASS max coordinate residual=1.490e-15
+p= 29 L= 28 PASS max coordinate residual=2.108e-15
+p= 47 L= 46 PASS max coordinate residual=2.023e-15
+p= 59 L= 58 PASS max coordinate residual=1.710e-15
+p= 61 L= 60 PASS max coordinate residual=1.722e-15
+p= 97 L= 96 PASS max coordinate residual=2.054e-15
+p=109 L=108 PASS max coordinate residual=2.372e-15
+p=113 L=112 PASS max coordinate residual=1.945e-15
+p=131 L=130 PASS max coordinate residual=1.299e-15
+p=149 L=148 PASS max coordinate residual=1.586e-15
+p=167 L=166 PASS max coordinate residual=2.339e-15
+p=179 L=178 PASS max coordinate residual=2.632e-15
+p=181 L=180 PASS max coordinate residual=1.423e-15
+p=193 L=192 PASS max coordinate residual=2.107e-15
+p=223 L=222 PASS max coordinate residual=1.605e-15
+p=229 L=228 PASS max coordinate residual=1.939e-15
+p=233 L=232 PASS max coordinate residual=1.910e-15
+20/20 passed; exact integer checks and numerical geometric checks.
