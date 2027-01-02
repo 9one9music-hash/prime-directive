@@ -1,0 +1,363 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2027 Sydardta
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Free open-source mathematical arcade Oracle powered by twenty full-reptend primes."><title>142857 ∞ · Reptend Reels</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1b;--panel:#12182e;--ink:#f4f1ff;--dim:#aab2cc;--violet:#bc92ff;--cyan:#75e7f4;--gold:#f5cc89}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 0,#211e45 0,transparent 55%),linear-gradient(180deg,#080d1e,#0b1221);color:var(--ink);font-family:system-ui,sans-serif;min-height:100vh}main{max-width:1000px;margin:auto;padding:20px 16px 40px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 20px}header small{font-size:14px;letter-spacing:.13em;color:var(--cyan);text-transform:uppercase}h1{font-size:clamp(32px,6vw,54px);margin:3px 0;line-height:1.0;letter-spacing:-.04em}header p{color:var(--dim);margin:8px 0}.brand{display:grid;place-items:center;width:80px;height:80px;border:1px solid #7666bd;border-radius:50%;font:42px Georgia;color:var(--violet);box-shadow:0 0 24px #ad72ff34;flex-shrink:0}.machine{background:linear-gradient(155deg,#262449,#101b32 45%,#13142b);border:2px solid #62558c;border-radius:24px;padding:17px;box-shadow:0 18px 50px #0007,inset 0 0 25px #9287ff12;overflow:hidden}.machine-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:3px 3px 15px}.machine-top span{font-size:14px;color:var(--dim)}.machine-top strong{color:var(--gold)}.marquee{text-align:center;letter-spacing:.1em;color:#e6d5ff;font-size:15px;font-weight:800}.reels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.reel{min-width:0;position:relative;border:1px solid #7063a0;border-radius:16px;background:linear-gradient(180deg,#080c19,#222039,#080c19);padding:10px 5px;overflow:hidden;text-align:center;--accent:var(--violet)}.reel:nth-child(2){--accent:var(--cyan);border-color:#4b859a}.reel:before,.reel:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#080b19,transparent 27%,transparent 73%,#080b19);z-index:1}.reel:after{inset:32% 0;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);background:#ffffff05;box-shadow:0 0 22px #a8c8ff14}.reel-row{display:flex;justify-content:center;align-items:center;gap:8px;height:53px;color:#9195b5;font-weight:700;font-size:clamp(14px,3vw,20px);white-space:nowrap;overflow:hidden}.reel-row.active{position:relative;z-index:2;height:94px;color:var(--accent);text-shadow:0 0 20px #847fff88;display:flex;flex-direction:column;gap:0}.reel-row.active b{font:800 clamp(35px,7vw,61px)/1 system-ui;letter-spacing:-.05em}.reel-row.active span{font-size:clamp(13px,2.5vw,18px);color:#eef0ff}.reel-label{margin:0 0 7px;display:flex;justify-content:center;gap:7px;font-size:14px;color:var(--dim);font-weight:700}.reel.rolling .reel-row{filter:blur(.6px);transform:translateY(5px)}.reel.gold{border-color:var(--gold);box-shadow:0 0 24px #ffbf5750}.reel.gold .active{color:var(--gold)}button,select{font:inherit;border:1px solid #5a6387;border-radius:10px;padding:11px 16px;color:#f7f4ff;background:#252849;font-weight:700;cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.6;cursor:wait}.spin{margin-top:18px;width:100%;padding:17px 10px;color:#111528;background:linear-gradient(100deg,#d0afff,#83eafa);font-size:22px;border:0;box-shadow:0 7px 0 #55487c,0 0 28px #8dcdf327;letter-spacing:.04em}.spin:active{transform:translateY(4px);box-shadow:0 3px 0 #55487c}.message{min-height:36px;margin:14px 0 0;text-align:center;color:#e4e3f2;font-size:15px}.goldtext{color:var(--gold)}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center;justify-content:space-between}.controls label{font-size:14px;color:var(--dim)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(160deg,#1c2039,#101627);border:1px solid #544d72;border-radius:15px;padding:15px;min-width:0;overflow:hidden;--accent:var(--violet)}.card.gold{border:1px solid #f4c57a;box-shadow:0 0 24px #e2ae4730;--accent:var(--gold)}.card small{font-size:13px;color:var(--accent);font-weight:700}.card h2{margin:4px 0 10px;font-size:clamp(20px,4vw,29px);color:var(--accent)}.card blockquote{margin:10px 0;line-height:1.5;font-style:italic;color:#e7e2fb}.card canvas{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:10px;background:#080d1b}.card details{color:#c1d0eb;margin-top:12px}.card code,.mathcode{display:block;overflow-wrap:anywhere;color:#a4f5e9;font:14px/1.6 monospace;background:#080d1c;padding:10px;border-radius:7px;margin:8px 0}.lab{background:#101a2d;border:1px solid #344c67;border-radius:16px;padding:16px;margin-top:22px}.lab h2{margin:0 0 10px;font-size:24px}.lab p{color:var(--dim);line-height:1.5}.lab canvas{display:block;width:100%;height:auto;background:#080d1b;border-radius:10px;margin-top:12px}.lab .tools{display:flex;flex-wrap:wrap;gap:8px}.lab .tools select{flex:1;min-width:140px}.counter{font-size:14px;color:var(--dim)}.counter strong{color:var(--ink)}footer{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--dim);font-size:14px}a{color:var(--cyan)}.deck{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.deck button{padding:8px 10px;font-size:14px}.deck button.seen{border-color:var(--gold);color:var(--gold)}.note{font-size:14px;color:var(--dim)}.empty{padding:20px;border:1px dashed #4c4a6e;border-radius:12px;text-align:center;color:var(--dim)}@media(max-width:480px){main{padding:13px 10px 30px}.machine{padding:12px}.reels{gap:7px}.card{padding:10px}.cards{gap:7px}.card blockquote{font-size:14px}.brand{width:57px;height:57px;font-size:30px}.controls{gap:6px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main>
+<header><div><small>NEOWASSO · Prime Directive</small><h1>Reptend Reels</h1><p>Two D20 reels. Twenty primes. Infinite curiosity.</p></div><div class="brand" aria-hidden="true">∞</div></header>
+<section class="machine" aria-label="Reptend arcade machine"><div class="machine-top"><strong>142857 ∞</strong><div class="marquee">LIVING REPTEND ORACLE</div><span>Free play · No wagers</span></div>
+<div class="reels"><div><div class="reel-label">Awakening · D20 <span id="faceA">—</span></div><div class="reel" id="reelA"></div></div><div><div class="reel-label">Becoming · D20 <span id="faceB">—</span></div><div class="reel" id="reelB" style="--accent:var(--cyan);border-color:#4b859a"></div></div></div>
+<button id="spin" class="spin">SPIN BOTH REELS</button><p class="message" id="message" role="status" aria-live="polite">Every spin reveals two full-reptend prime cards.</p></section>
+<div class="controls"><div class="counter"><strong id="count">0</strong> spins · <strong id="discoveries">0/20</strong> discovered</div><label><input id="instant" type="checkbox"> Instant reveal / reduced motion</label></div>
+<section id="cards" class="cards" aria-label="Oracle cards" aria-live="polite"><div class="empty">Awakening card</div><div class="empty">Becoming card</div></section>
+<section class="lab"><h2>Reptend geometry</h2><p>Explore the exact decimal cycle. Opposite phases complement to nine; the Möbius strip and torus are distinct geometric models.</p><div class="tools"><select id="prime" aria-label="Select full-reptend prime"></select><button id="shape">View Möbius strip</button><button id="prev">− phase</button><button id="next">+ phase</button></div><canvas id="geometry" width="760" height="275" aria-label="Projected geometric model showing complementary digits"></canvas><div id="mathtext" aria-live="polite"></div><details><summary>All 20 full-reptend prime identities</summary><div id="deck" class="deck"></div></details></section>
+<footer><span>Created by Sydardta · Free, MIT-licensed game code</span><a id="download" href="https://reptend-reels.earthyrose8.chatgpt.site/Reptend-Reels.html" download="Reptend-Reels.html">Download offline source</a><a href="LICENSE.txt">MIT License</a><a href="https://reptend-reels.earthyrose8.chatgpt.site/Reptend-Reels-Source.zip" download>Source ZIP</a></footer></main>
+<script>/* SPDX-License-Identifier: MIT; Copyright (c) 2026 Sydardta */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ReptendBackup=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const canonical=[7,17,19,23,29,47,59,61,97,109,113,131,149,167,179,181,193,223,229,233];
+const names=['Empathy','Equality','Compassion','Gratitude','Wu Wei','Satori','Love','Harmony','Infinity','Unity','Awareness','Curiosity','Discovery','Creativity','Wisdom','Responsibility','Stewardship','Transformation','Co-Creation','Renewal'];
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+function isPrime(p){if(!Number.isInteger(p)||p<2)return false;for(let i=2;i*i<=p;i++)if(p%i===0)return false;return true;}
+function longDivision(p){let rem=1,d='',seen=new Set();while(rem&&!seen.has(rem)){seen.add(rem);const x=rem*10;d+=Math.floor(x/p);rem=x%p;}return d;}
+function quotient(p){return ((BigInt(10)**BigInt(p-1)-BigInt(1))/BigInt(p)).toString().padStart(p-1,'0');}
+function complementary(d){if(d.length%2!==0)return false;const h=d.length/2;return [...d.slice(0,h)].every((x,i)=>Number(x)+Number(d[h+i])===9);}
+function checkDeck(manifest, engines={longDivision,quotient}){
+ const deck=manifest&&manifest.deck;
+ if(!Array.isArray(deck)||deck.length!==21)throw Error('Missing canonical records');
+ return deck.map((c,i)=>{
+  const p=i===20?257:canonical[i],name=i===20?'Transcendence':names[i];
+  if(c.id!==i+1||c.p!==p||c.name!==name||!isPrime(p)||gcd(10,p)!==1||typeof c.digits!=='string'||!/^\d+$/.test(c.digits)||c.digits.length!==p-1||!complementary(c.digits))throw Error('Canon/reference mismatch at '+p);
+  let a,b;try{a=engines.longDivision(p)}catch{}try{b=engines.quotient(p)}catch{}
+  const aOK=a===c.digits,bOK=b===c.digits;
+  if(!aOK&&!bOK)throw Error('Both engines disagree with stored reference at '+p);
+  // The independent quotient engine verifies maximal period by testing the proper divisors of p-1.
+  if(!aOK&&bOK){for(let d=1;d<p-1;d++){if((p-1)%d===0&&(BigInt(10)**BigInt(d)-BigInt(1))%BigInt(p)===BigInt(0))throw Error('Not full reptend '+p);}}
+  return {...c,verified:aOK&&bOK?'dual':'single'};
+ });
+}
+function collision(a,b,deck,t=0){
+ if(!Number.isSafeInteger(t)||t<0)throw Error('Invalid phase');
+ if(!Number.isInteger(a)||a<1||a>20||!Number.isInteger(b)||b<1||b>20)throw Error('D20 faces must be 1–20');
+ const A=deck[a-1], B=deck[b-1],m=A.p-1,n=B.p-1,L=lcm(m,n);
+ const at=(record,k)=>Number(record.digits[k%record.digits.length]);
+ return {a,b,pA:A.p,pB:B.p,periodA:m,periodB:n,joint:L,phase:t%L,digitA:at(A,t),digitB:at(B,t),oppositeA:at(A,t+m/2),oppositeB:at(B,t+n/2),midpointA:(L/2)%m===m/2,midpointB:(L/2)%n===n/2,diagonal:a===b,mirror:[b,a]};
+}
+function uniformFace(sides=20,source=()=>{const c=typeof globalThis!=='undefined'&&globalThis.crypto;if(c&&typeof c.getRandomValues==='function'){const u=new Uint32Array(1);c.getRandomValues(u);return u[0];}return Math.floor(Math.random()*4294967296);}){
+ const ceiling=Math.floor(4294967296/sides)*sides;
+ for(let attempts=0;attempts<1024;attempts++){const x=source();if(!Number.isInteger(x)||x<0||x>=4294967296)throw Error('Invalid RNG word');if(x<ceiling)return x%sides+1;}
+ throw Error('Random source stalled. Enter two physical dice instead.');
+}
+function genesis(source){let rolls=[],v;for(let i=0;i<1024;i++){v=uniformFace(8,source);rolls.push(v);if(v!==8)return {face:v,rolls};}throw Error('Genesis reroll stalled.');}
+const empty=()=>({schema:1,revision:0,streak:0,readings:[]});
+const face=(x,n=20)=>Number.isInteger(x)&&x>=1&&x<=n;
+function validateState(s){
+ if(!s||s.schema!==1||!Number.isSafeInteger(s.revision)||s.revision<0||!Number.isInteger(s.streak)||s.streak<0||s.streak>2||!Array.isArray(s.readings)||s.readings.length>100)return false;
+ for(const x of s.readings){
+  if(!x||!['D20','D8'].includes(x.mode)||!face(x.a,x.mode==='D8'?7:20)||!face(x.b,x.mode==='D8'?7:20)||x.pA!==canonical[x.a-1]||x.pB!==canonical[x.b-1]||!Array.isArray(x.bonus)||x.bonus.length>3||x.bonus.some(y=>!face(y))||typeof x.transcendence!=='boolean'||typeof x.uap!=='boolean'||typeof x.time!=='string'||Number.isNaN(Date.parse(x.time)))return false;
+  const doubles=x.mode==='D20'&&x.a===x.b;
+  if(!doubles&&(x.uap||x.transcendence||x.bonus.length))return false;
+  if(doubles&&x.bonus.length!==(x.uap?3:1))return false;
+  if(x.transcendence&&!x.uap)return false;
+ }
+ return true;
+}
+function record(state,a,b,mode='D20',rng,now=new Date().toISOString()){
+ if(!validateState(state)||!['D20','D8'].includes(mode)||!face(a,mode==='D8'?7:20)||!face(b,mode==='D8'?7:20))throw Error('Invalid reading or state');
+ const match=mode==='D20'&&a===b,streak=match?state.streak+1:0,uap=streak>=2,transcendence=streak>=3;
+ const bonus=match?Array.from({length:uap?3:1},()=>uniformFace(20,rng)):[];
+ const reading={mode,a,b,pA:canonical[a-1],pB:canonical[b-1],bonus,uap,transcendence,time:now};
+ return {schema:1,revision:state.revision+1,streak:transcendence?0:streak,readings:[reading,...state.readings].slice(0,100)};
+}
+// FNV-1a detects accidental corruption, not tampering/authentication.
+function checksum(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');}
+function pack(state){if(!validateState(state))throw Error('Invalid state');const payload=JSON.stringify(state);return JSON.stringify({type:'reptend-continuity-v1',checksum:checksum(payload),payload});}
+function unpack(raw){try{const w=JSON.parse(raw);if(w.type!=='reptend-continuity-v1'||typeof w.payload!=='string'||w.checksum!==checksum(w.payload))return null;const s=JSON.parse(w.payload);return validateState(s)?s:null;}catch{return null;}}
+function recover(copies){const valid=copies.map(unpack).filter(Boolean).sort((a,b)=>b.revision-a.revision);if(!valid.length)return empty();if(valid.some(v=>v.revision===valid[0].revision&&JSON.stringify(v)!==JSON.stringify(valid[0])))throw Error('Conflicting newest backups. Use a deliberate JSON restore.');return valid[0];}
+return {canonical,names,isPrime,longDivision,quotient,complementary,checkDeck,gcd,lcm,collision,uniformFace,genesis,empty,validateState,record,checksum,pack,unpack,recover};
+});</script>
+<script>
+const manifest={
+  "schema": 1,
+  "creator": "Sydardta",
+  "deck": [
+    {
+      "id": 1,
+      "p": 7,
+      "name": "Empathy",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": "Apathy (Null)",
+      "koan": "Before the equation balances, feel the weight of the zero beside you.",
+      "story": "At Rainline Station, Nora Vespera pauses the midnight arrival chime so a weary commuter can hear their own heartbeat over the rails.",
+      "dev": "Add a graceful zero-state fallback and human-readable empathy message to one error handler in your R.E.P.I.S. module.",
+      "digits": "142857"
+    },
+    {
+      "id": 2,
+      "p": 17,
+      "name": "Equality",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": "Supremacy (Regalia)",
+      "koan": "Every digit in 1/17 returns home through the same sixteen gates.",
+      "story": "Novi Novae recalibrates the lantern brightness across all 28 districts so Old Owasso and Sky City share the exact same dawn.",
+      "dev": "Audit a layout or API payload so mobile and desktop consumers receive equal structural clarity without hidden tiers.",
+      "digits": "0588235294117647"
+    },
+    {
+      "id": 3,
+      "p": 19,
+      "name": "Compassion",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": "Cruelty (Thorn)",
+      "koan": "To hold a sharp remainder without wounding the hand that divides it.",
+      "story": "Inside The Prime Bean Café, Mai Ling pours two cups of roasted chicory—one for the traveler, one for the silence they brought.",
+      "dev": "Refactor a brittle conditional into a tolerant parser that guides users gently rather than rejecting imperfect input.",
+      "digits": "052631578947368421"
+    },
+    {
+      "id": 4,
+      "p": 23,
+      "name": "Gratitude",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": "Entitlement (Avaris)",
+      "koan": "Twenty-two steps in the circle, and each step remembers the first.",
+      "story": "Below the Underground cisterns, a brass plaque lists the unnamed masons who laid the first toroidal conduits under NEOWASSO.",
+      "dev": "Document one dependency, helper, or inspiration clearly in your README or header comment as an explicit act of lineage.",
+      "digits": "0434782608695652173913"
+    },
+    {
+      "id": 5,
+      "p": 29,
+      "name": "Wu Wei",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": "Domination (Axis)",
+      "koan": "The decimal turns without pushing; force the remainder and you break the song.",
+      "story": "At the Reptend Observatory, the brass astrolabe stops resisting the wind and locks cleanly onto the northern harmonic.",
+      "dev": "Remove one unnecessary abstraction layer or polling loop—let event-driven state settle on its own.",
+      "digits": "0344827586206896551724137931"
+    },
+    {
+      "id": 6,
+      "p": 47,
+      "name": "Satori",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": "Ignorance (Veil)",
+      "koan": "When the first half meets the second, every column collapses to nine.",
+      "story": "Nora Vespera blinks at the neon rain reflected on Rainline glass and realizes the timetable and the poem are the same matrix.",
+      "dev": "Write a 1-screen mathematical proof or unit assertion verifying an invariant you previously only assumed.",
+      "digits": "0212765957446808510638297872340425531914893617"
+    },
+    {
+      "id": 7,
+      "p": 59,
+      "name": "Love",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": "Hatred (Riven)",
+      "koan": "Fifty-eight reflections of one light, never repeating too soon to care.",
+      "story": "Mai Ling pins a new handwritten postcard to the cedar wall at The Prime Bean Café: 'Stay until the cycle closes.'",
+      "dev": "Ship a small, unrequested polish detail—an accessible label, crisp spacing, or calm transition—for the next reader.",
+      "digits": "0169491525423728813559322033898305084745762711864406779661"
+    },
+    {
+      "id": 8,
+      "p": 61,
+      "name": "Harmony",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": null,
+      "koan": "Two frequencies need not match to stay in tune across sixty intervals.",
+      "story": "On the Elevated City tramway, street musicians tune their strings to the humming 61-beat pulse of the rail transformers.",
+      "dev": "Align color contrast, spacing tokens, and timing curves into a single cohesive CSS custom-property system.",
+      "digits": "016393442622950819672131147540983606557377049180327868852459"
+    },
+    {
+      "id": 9,
+      "p": 97,
+      "name": "Infinity",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": null,
+      "koan": "A finite seed can carry an endless horizon if you let it keep dividing.",
+      "story": "Novi Novae projects the 96-digit loop of 1/97 onto the dome of the Reptend Observatory like a ribbon of quiet galaxies.",
+      "dev": "Replace a hardcoded loop ceiling with a clean generator or bounded streaming renderer.",
+      "digits": "010309278350515463917525773195876288659793814432989690721649484536082474226804123711340206185567"
+    },
+    {
+      "id": 10,
+      "p": 109,
+      "name": "Unity",
+      "cycle": "Cycle 1 · The Awakening",
+      "shadow": null,
+      "koan": "One hundred eight beads return to the clasp as a single breath.",
+      "story": "All four strata dim their billboards for ninety seconds while Sky City and the Underground share the same radio frequency.",
+      "dev": "Consolidate duplicate utility functions into one pure, testable helper shared across your modules.",
+      "digits": "009174311926605504587155963302752293577981651376146788990825688073394495412844036697247706422018348623853211"
+    },
+    {
+      "id": 11,
+      "p": 113,
+      "name": "Awareness",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "Notice the digit before the hand writes it down.",
+      "story": "Rainline Station's east bench has a slight tilt; only those who stop rushing notice it faces the first light over Old Owasso.",
+      "dev": "Add lightweight observability (console group or local diagnostic log) so state changes stay transparent.",
+      "digits": "0088495575221238938053097345132743362831858407079646017699115044247787610619469026548672566371681415929203539823"
+    },
+    {
+      "id": 12,
+      "p": 131,
+      "name": "Curiosity",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "Every unasked question leaves a silent zero waiting at the decimal point.",
+      "story": "A young archivist at the Reptend Observatory discovers an unindexed notebook tucked behind the p=131 star chart.",
+      "dev": "Test an edge case you have never tried before—empty storage, offline mode, or ultra-narrow viewport.",
+      "digits": "0076335877862595419847328244274809160305343511450381679389312977099236641221374045801526717557251908396946564885496183206106870229"
+    },
+    {
+      "id": 13,
+      "p": 149,
+      "name": "Discovery",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "Map the coastline of the remainder; the island appears when you turn around.",
+      "story": "Novi Novae follows a stray reflection down an Underground service tunnel and finds a mosaic of full-reptend spirals.",
+      "dev": "Prototype one experimental visualization using plain Canvas 2D without importing any external library.",
+      "digits": "0067114093959731543624161073825503355704697986577181208053691275167785234899328859060402684563758389261744966442953020134228187919463087248322147651"
+    },
+    {
+      "id": 14,
+      "p": 167,
+      "name": "Creativity",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "Constraints are the frame that lets the 166-step dance stay aloft.",
+      "story": "Mai Ling invents a midnight menu at The Prime Bean Café where each pour-over timer corresponds to a prime modulus.",
+      "dev": "Build a working feature inside a strict budget: one file, zero dependencies, under 100 lines of logic.",
+      "digits": "0059880239520958083832335329341317365269461077844311377245508982035928143712574850299401197604790419161676646706586826347305389221556886227544910179640718562874251497"
+    },
+    {
+      "id": 15,
+      "p": 179,
+      "name": "Wisdom",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "To know when to add a rule—and when to let Midy's theorem carry it.",
+      "story": "Nora Vespera declines to answer a hurried inquiry until both speakers have read the full transcript once in silence.",
+      "dev": "Write down one architectural trade-off you chose deliberately so future contributors understand why.",
+      "digits": "0055865921787709497206703910614525139664804469273743016759776536312849162011173184357541899441340782122905027932960893854748603351955307262569832402234636871508379888268156424581"
+    },
+    {
+      "id": 16,
+      "p": 181,
+      "name": "Responsibility",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "A long cycle amplifies every small rounding error you ignore.",
+      "story": "In Elevated City, the civic engineers sign their names beside the load-bearing equations of the pedestrian skybridges.",
+      "dev": "Ensure user data exported from your app includes timestamps, version tags, and clean schema validation.",
+      "digits": "005524861878453038674033149171270718232044198895027624309392265193370165745856353591160220994475138121546961325966850828729281767955801104972375690607734806629834254143646408839779"
+    },
+    {
+      "id": 17,
+      "p": 193,
+      "name": "Stewardship",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "Tend the archive so someone a century from now can still open it offline.",
+      "story": "Volunteers seal copper-etched copies of NEOWASSO's public blueprints beneath the Observatory courtyard.",
+      "dev": "Verify your project runs completely offline in a single file with zero broken CDN links or external assets.",
+      "digits": "005181347150259067357512953367875647668393782383419689119170984455958549222797927461139896373056994818652849740932642487046632124352331606217616580310880829015544041450777202072538860103626943"
+    },
+    {
+      "id": 18,
+      "p": 223,
+      "name": "Transformation",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "Divide deeply enough and the familiar fraction becomes a spiral staircase.",
+      "story": "A defunct signal tower in Old Owasso is reborn as a solar-powered community library tuned to ambient weather chimes.",
+      "dev": "Convert a static configuration table into a live, computed representation derived from first principles.",
+      "digits": "004484304932735426008968609865470852017937219730941704035874439461883408071748878923766816143497757847533632286995515695067264573991031390134529147982062780269058295964125560538116591928251121076233183856502242152466367713"
+    },
+    {
+      "id": 19,
+      "p": 229,
+      "name": "Co-Creation",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "Two voices sharing one prime beat hear a third harmonic neither owns alone.",
+      "story": "At Rainline Station, commuters leave margin notes in a communal ledger that later becomes the city's next mural.",
+      "dev": "Add an open JSON export/import path so others can remix and return their own decks or readings.",
+      "digits": "004366812227074235807860262008733624454148471615720524017467248908296943231441048034934497816593886462882096069868995633187772925764192139737991266375545851528384279475982532751091703056768558951965065502183406113537117903930131"
+    },
+    {
+      "id": 20,
+      "p": 233,
+      "name": "Renewal",
+      "cycle": "Cycle 2 · The Becoming",
+      "shadow": null,
+      "koan": "At step 232, the remainder becomes 1 again—nothing is lost, everything begins anew.",
+      "story": "Dawn sweeps from Sky City down through the Underground, resetting every brass clock on the avenue to a fresh prime cycle.",
+      "dev": "Archive old logs cleanly and celebrate a fresh release tag with a concise changelog.",
+      "digits": "0042918454935622317596566523605150214592274678111587982832618025751072961373390557939914163090128755364806866952789699570815450643776824034334763948497854077253218884120171673819742489270386266094420600858369098712446351931330472103"
+    },
+    {
+      "id": 21,
+      "p": 257,
+      "name": "Transcendence",
+      "cycle": "Hidden Arcana · Three Consecutive Doubles",
+      "shadow": null,
+      "koan": "When Die A mirrors Die B, the observer and the observed step onto the same prime axis.",
+      "story": "Every screen in NEOWASSO—from The Prime Bean Café to the Reptend Observatory—flashes warm gold for a single heartbeat as the two cycles braid into one.",
+      "dev": "Pause active divergence: merge your two strongest parallel ideas into one minimal, harmonious artifact.",
+      "digits": "0038910505836575875486381322957198443579766536964980544747081712062256809338521400778210116731517509727626459143968871595330739299610894941634241245136186770428015564202334630350194552529182879377431906614785992217898832684824902723735408560311284046692607"
+    }
+  ]
+};
+const E=ReptendBackup, D=E.checkDeck(manifest), $=id=>document.getElementById(id), emoji=['💜','🌈','🌸','🌻','☯️','✨','❤️','🎶','♾️','🤝','👁️','🔍','🧭','🎨','🦉','🕊️','🌍','🦋','🌌','🌅','∞'];
+let state=E.empty(),discovered=new Set(),busy=false,phase=0,shape=0;try{let r=JSON.parse(localStorage.getItem('reptend-reels-v1')||'{}');if(Number.isSafeInteger(r.spins)&&r.spins>=0)state.revision=r.spins;if(Number.isInteger(r.streak)&&r.streak>=0&&r.streak<=2)state.streak=r.streak;if(Array.isArray(r.found))discovered=new Set(r.found.filter(p=>E.canonical.includes(p)))}catch{}
+$('instant').checked=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
+function label(c){return emoji[c.id-1]+' '+c.name}
+function reel(id,face){const el=$(id),p=(face+18)%20+1,n=face%20+1;el.replaceChildren();for(const [f,active] of [[p,false],[face,true],[n,false]]){let c=D[f-1],row=document.createElement('div');row.className='reel-row'+(active?' active':'');if(active){let n=document.createElement('b'),t=document.createElement('span');n.textContent=c.p;t.textContent=label(c);row.append(n,t)}else row.textContent=c.p+' · '+c.name;el.append(row)}}
+function node(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function card(c,role,gold=false){let el=node('article',undefined,'card'+(gold?' gold':''));if(role==='Becoming')el.style.setProperty('--accent','var(--cyan)');el.append(node('small',role+' · '+(c.id===21?'Hidden prime':'D20 '+c.id)),node('h2',c.p+' '+label(c)));let canvas=node('canvas');canvas.width=420;canvas.height=210;canvas.setAttribute('aria-label','Circular decimal digit model');el.append(canvas);let g=canvas.getContext('2d'),n=c.digits.length,R=82;g.fillStyle='#080d1b';g.fillRect(0,0,420,210);g.lineWidth=1;for(let i=0;i<n/2;i++){let a=2*Math.PI*i/n,b=a+Math.PI;g.strokeStyle='#826ac435';g.beginPath();g.moveTo(210+R*Math.cos(a),105+R*Math.sin(a));g.lineTo(210+R*Math.cos(b),105+R*Math.sin(b));g.stroke()}for(let i=0;i<n;i++){let a=2*Math.PI*i/n,x=210+R*Math.cos(a),y=105+R*Math.sin(a);g.fillStyle=i<n/2?'#79eaff':'#ffd083';g.beginPath();g.arc(x,y,n<21?4:1.6,0,Math.PI*2);g.fill();if(n<21){g.font='11px monospace';g.textAlign='center';g.fillText(c.digits[i],210+(R+13)*Math.cos(a),109+(R+13)*Math.sin(a))}}g.fillStyle='#15182b';g.beginPath();g.arc(210,105,32,0,Math.PI*2);g.fill();g.fillStyle='#fff';g.font='bold 26px monospace';g.textAlign='center';g.fillText(c.p,210,114);
+el.append(node('blockquote',c.koan),node('p',c.story,'note'));let d=node('details'),h=c.digits.length/2;d.append(node('summary','Period '+c.digits.length+' · Midy verified'),node('code',c.digits.slice(0,h)+' + '+c.digits.slice(h)+' = '+'9'.repeat(h)),node('p','The virtues and koans are creative interpretations.','note'));el.append(d);return el}
+function updateStats(){$('count').textContent=state.revision;$('discoveries').textContent=discovered.size+'/20';for(const e of $('deck').children)e.classList.toggle('seen',discovered.has(Number(e.dataset.p)));try{localStorage.setItem('reptend-reels-v1',JSON.stringify({spins:state.revision,streak:state.streak,found:[...discovered]}))}catch{}}
+function select(p){$('prime').value=p;phase=0;drawGeo()}
+function finish(a,b){state=E.record(state,a,b,'D20');const r=state.readings[0],cards=[card(D[a-1],'Awakening'),card(D[b-1],'Becoming')];[a,b,...r.bonus].forEach(f=>discovered.add(D[f-1].p));r.bonus.forEach((f,i)=>cards.push(card(D[f-1],i===0?'Golden third card':'UAP extra '+i,true)));if(r.transcendence)cards.push(card(D[20],'257 Transcendence',true));$('cards').replaceChildren(...cards);reel('reelA',a);reel('reelB',b);$('faceA').textContent=a;$('faceB').textContent=b;for(const k of ['reelA','reelB']){$(k).classList.remove('rolling');$(k).classList.toggle('gold',a===b)}let msg=D[a-1].name+' × '+D[b-1].name;if(a===b)msg+=' · Golden third card';if(r.uap)msg+=' · 🛸 UAP encounter: two extra cards';if(r.transcendence)msg+=' · 257 Transcendence unlocked!';$('message').textContent=msg;$('message').classList.toggle('goldtext',a===b);busy=false;$('spin').disabled=false;updateStats();select(D[a-1].p)}
+function spin(){if(busy)return;busy=true;$('spin').disabled=true;$('message').textContent='Spinning the two D20 reels…';const a=E.uniformFace(),b=E.uniformFace();if($('instant').checked){finish(a,b);return}for(const k of ['reelA','reelB']){$(k).classList.remove('gold');$(k).classList.add('rolling')}let i=0;const timer=setInterval(()=>{i++;reel('reelA',i<9?E.uniformFace():a);reel('reelB',E.uniformFace());if(i>=14){clearInterval(timer);finish(a,b)}},65)}
+$('spin').onclick=spin;
+for(const c of D.slice(0,20)){const o=node('option',c.p+' · '+c.name);o.value=c.p;$('prime').append(o);let b=node('button',c.p+' '+emoji[c.id-1]);b.dataset.p=c.p;b.onclick=()=>select(c.p);$('deck').append(b)}
+function drawGeo(){const c=D.find(d=>d.p===Number($('prime').value))||D[0],n=c.digits.length,k=n/2,i=((phase%n)+n)%n,j=(i+k)%n;const g=$('geometry').getContext('2d');g.fillStyle='#080d1b';g.fillRect(0,0,760,275);const TAU=2*Math.PI;
+ function point(u,v){let X,Y,Z;if(shape){X=(2+v*Math.cos(u/2))*Math.cos(u);Y=(2+v*Math.cos(u/2))*Math.sin(u);Z=v*Math.sin(u/2)}else{X=(2+.55*Math.cos(v))*Math.cos(u);Y=(2+.55*Math.cos(v))*Math.sin(u);Z=.55*Math.sin(v)}return [380+X*116,137+Y*37-Z*74]}
+ for(let z=0;z<14;z++){g.beginPath();for(let u=0;u<=128;u++){let p=point(u/128*TAU,shape?(z/13-.5)*1.25:z/14*TAU);u?g.lineTo(...p):g.moveTo(...p)}g.strokeStyle=z%2?'#417995':'#927bb1';g.stroke()}
+ for(let z=0;z<28;z++){g.beginPath();for(let v=0;v<=24;v++){let p=point(z/28*TAU,shape?(v/24-.5)*1.25:v/24*TAU);v?g.lineTo(...p):g.moveTo(...p)}g.strokeStyle='#44536c';g.stroke()}
+ for(const [f,color] of [[i,'#72efff'],[j,'#ffd087']]){let p=point(f/n*TAU,0);g.fillStyle=color;g.beginPath();g.arc(...p,15,0,TAU);g.fill();g.fillStyle='#091322';g.font='bold 16px monospace';g.textAlign='center';g.fillText(c.digits[f],p[0],p[1]+5)}
+ g.fillStyle='#e9edff';g.font='15px system-ui';g.textAlign='left';g.fillText((shape?'Möbius strip':'Torus')+' · '+c.p,16,23);
+ $('mathtext').replaceChildren(node('p','1/'+c.p+' · period '+n+' · phase '+i+' / '+(n-1)+' · '+c.digits[i]+' + '+c.digits[j]+' = 9'),node('code',c.digits,'mathcode'))}
+$('prime').onchange=()=>{phase=0;drawGeo()};$('shape').onclick=()=>{shape=1-shape;$('shape').textContent=shape?'View torus':'View Möbius strip';drawGeo()};$('prev').onclick=()=>{phase--;drawGeo()};$('next').onclick=()=>{phase++;drawGeo()};
+reel('reelA',1);reel('reelB',2);select(7);updateStats();
+</script></body></html>
